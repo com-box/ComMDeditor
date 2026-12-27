@@ -1,0 +1,461 @@
+/**
+ * ComMDeditor - 短代码快捷按钮样式
+ */
+
+/* 修复：确保按钮栏容器正确显示两行按钮 */
+#wmd-button-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    position: relative !important;
+}
+
+/* 修复：确保基础按钮行和撰写/预览标签在同一行 */
+#wmd-button-bar > #wmd-button-row {
+    display: inline-block !important;
+    width: auto !important;
+    margin-bottom: 0 !important;
+    position: relative !important;
+    flex: 1 !important;
+}
+
+/* 修复：撰写/预览标签靠右显示 */
+.wmd-edittab {
+    display: inline-block !important;
+    position: static !important;
+    float: right !important;
+    margin-left: auto !important;
+}
+
+/* 按钮行容器 - 强制换行到第二行 */
+.wmd-shortcode-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    flex-basis: 100% !important;
+    order: 3 !important;
+    gap: 4px;
+    padding: 8px 10px;
+    margin-top: 8px !important;
+    background: transparent !important;
+    border-top: none !important;
+    align-items: center;
+    width: 100% !important;
+    clear: both !important;
+    position: relative !important;
+}
+
+/* 暗色模式适配 */
+@media (prefers-color-scheme: dark) {
+    .wmd-shortcode-row {
+        background: transparent !important;
+    }
+}
+
+/* 快捷按钮基础样式 - 文字按钮 */
+.wmd-shortcode-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 10px;
+    margin: 0;
+    border: 1px solid #d0d0d0;
+    border-radius: 0;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #555;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.wmd-shortcode-button:hover {
+    background: #e8f4fc;
+    border-color: #467B96;
+    color: #467B96;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.wmd-shortcode-button:active {
+    transform: translateY(0);
+    box-shadow: none;
+    background: #d0e8f7;
+}
+
+/* 圆角按钮样式 */
+.wmd-shortcode-rounded .wmd-shortcode-button {
+    border-radius: 6px;
+}
+
+/* 胶囊按钮样式 */
+.wmd-shortcode-pill .wmd-shortcode-button {
+    border-radius: 999px;
+}
+
+/* 暗色模式按钮 */
+@media (prefers-color-scheme: dark) {
+    .wmd-shortcode-button {
+        background: #3a3a3a;
+        border-color: #505050;
+        color: #ccc;
+    }
+    
+    .wmd-shortcode-button:hover {
+        background: #4a4a4a;
+        border-color: #5a9ede;
+        color: #7ab8e8;
+    }
+    
+    .wmd-shortcode-button:active {
+        background: #353535;
+    }
+}
+
+/* 按钮图标样式 */
+.wmd-shortcode-button i {
+    font-style: normal;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* 各类型按钮图标 */
+.shortcode-note i::before { content: "💡"; }
+.shortcode-highlight i::before { content: "🖍️"; }
+.shortcode-kbd i::before { content: "⌨️"; }
+.shortcode-button i::before { content: "🔘"; }
+.shortcode-gallery i::before { content: "🖼️"; }
+.shortcode-collapse i::before { content: "📂"; }
+.shortcode-download i::before { content: "⬇️"; }
+.shortcode-figure i::before { content: "📷"; }
+.shortcode-footnote i::before { content: "📝"; }
+
+/* 按钮提示文字（改用 data-tip，避免与浏览器原生 title 提示重复弹出） */
+.wmd-shortcode-button[data-tip] {
+    position: relative;
+}
+
+.wmd-shortcode-button[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 8px;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 3px;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+/* 对话框遮层 */
+.wmd-shortcode-dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 对话框主体 */
+.wmd-shortcode-dialog {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    width: 420px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 对话框头部 */
+.wmd-shortcode-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.wmd-shortcode-dialog-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.wmd-shortcode-dialog-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.wmd-shortcode-dialog-close:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* 对话框内容区 */
+.wmd-shortcode-dialog-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* 表单字段 */
+.wmd-shortcode-field {
+    margin-bottom: 16px;
+}
+
+.wmd-shortcode-field:last-child {
+    margin-bottom: 0;
+}
+
+.wmd-shortcode-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+}
+
+.wmd-shortcode-field input[type="text"],
+.wmd-shortcode-field input[type="number"],
+.wmd-shortcode-field input[type="url"],
+.wmd-shortcode-field select,
+.wmd-shortcode-field textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+    background: #fff;
+    color: #333;
+    line-height: 1.5;
+    height: auto;
+}
+
+.wmd-shortcode-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    min-height: 36px !important;
+    height: 36px !important;
+    line-height: 1.5 !important;
+    padding-right: 35px !important;
+    cursor: pointer;
+    /* 自定义下拉箭头 - 更小的样式 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath fill='%23666' d='M4 5L0 0h8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 8px 5px;
+}
+
+.wmd-shortcode-field input:focus,
+.wmd-shortcode-field select:focus,
+.wmd-shortcode-field textarea:focus {
+    outline: none;
+    border-color: #4a9ede;
+    box-shadow: 0 0 0 3px rgba(74, 158, 222, 0.2);
+}
+
+.wmd-shortcode-field textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.wmd-shortcode-field .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.wmd-shortcode-field .checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+/* 必填标记 */
+.wmd-shortcode-field label .req {
+    color: #d9534f;
+    font-weight: 700;
+}
+
+/* 校验失败字段 */
+.wmd-shortcode-field.has-error input,
+.wmd-shortcode-field.has-error select,
+.wmd-shortcode-field.has-error textarea {
+    border-color: #d9534f !important;
+    box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.15);
+}
+
+/* 对话框内错误提示条 */
+.wmd-shortcode-dialog-alert {
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    background: #f8d7da;
+    color: #a94442;
+    font-size: 13px;
+}
+
+/* 对话框底部 */
+.wmd-shortcode-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 20px;
+    border-top: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.wmd-shortcode-dialog-footer .btn {
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.wmd-shortcode-dialog-footer .btn-cancel {
+    background: #fff;
+    border-color: #d0d0d0;
+    color: #666;
+}
+
+.wmd-shortcode-dialog-footer .btn-cancel:hover {
+    background: #f0f0f0;
+    border-color: #999;
+}
+
+.wmd-shortcode-dialog-footer .btn-primary {
+    background: #467B96;
+    border-color: #467B96;
+    color: #fff;
+}
+
+.wmd-shortcode-dialog-footer .btn-primary:hover {
+    background: #3c6a81;
+    border-color: #3c6a81;
+}
+
+/* 暗色模式对话框 */
+@media (prefers-color-scheme: dark) {
+    .wmd-shortcode-dialog {
+        background: #2d2d2d;
+    }
+    
+    .wmd-shortcode-dialog-header {
+        background: #333;
+        border-bottom-color: #444;
+    }
+    
+    .wmd-shortcode-dialog-header h3 {
+        color: #eee;
+    }
+    
+    .wmd-shortcode-dialog-close {
+        color: #999;
+    }
+    
+    .wmd-shortcode-dialog-close:hover {
+        background: #444;
+        color: #fff;
+    }
+    
+    .wmd-shortcode-field label {
+        color: #ccc;
+    }
+    
+    .wmd-shortcode-field input[type="text"],
+    .wmd-shortcode-field input[type="number"],
+    .wmd-shortcode-field input[type="url"],
+    .wmd-shortcode-field select,
+    .wmd-shortcode-field textarea {
+        background: #3a3a3a;
+        border-color: #555;
+        color: #eee;
+    }
+    
+    .wmd-shortcode-field input:focus,
+    .wmd-shortcode-field select:focus,
+    .wmd-shortcode-field textarea:focus {
+        border-color: #5a9ede;
+        box-shadow: 0 0 0 3px rgba(90, 158, 222, 0.3);
+    }
+    
+    .wmd-shortcode-dialog-footer {
+        background: #333;
+        border-top-color: #444;
+    }
+    
+    .wmd-shortcode-dialog-footer .btn-cancel {
+        background: #3a3a3a;
+        border-color: #555;
+        color: #ccc;
+    }
+    
+    .wmd-shortcode-dialog-footer .btn-cancel:hover {
+        background: #444;
+        border-color: #666;
+    }
+
+    .wmd-shortcode-field label .req {
+        color: #ff8a80;
+    }
+
+    .wmd-shortcode-dialog-alert {
+        background: #4a2b2b;
+        border-color: #6b3a3a;
+        color: #f5b9b9;
+    }
+}
